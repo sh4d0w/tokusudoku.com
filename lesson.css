@@ -1,0 +1,17 @@
+.paper{position:relative;max-width:350px;margin:auto;background:#fffcf4;box-shadow:0 4px #d2c8ae,0 6px #fff6db,0 8px #cfc4a5,0 18px 22px #00191470;border-radius:16px;padding:7%}
+.seal{position:absolute;top:-21px;right:-21px;transform:rotate(11deg);border:4px double #fff4e0;background:var(--red);color:white;font:bold 29px/42px serif;width:50px;text-align:center;border-radius:14px;box-shadow:0 2px 6px #25111042}
+.topline{margin:0 0 16px}
+#progress{color:var(--green)}
+#board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;border:2px solid #28483f;border-radius:8px;overflow:hidden;font:bold clamp(24px,3vw,38px) Figtree,sans-serif}
+#board span{display:grid;place-items:center}
+#board span:not(:nth-child(4n)){border-right:1px solid #aeb8a9}
+#board span:nth-child(-n+12){border-bottom:1px solid #aeb8a9}
+#board span:nth-child(4n+2){border-right:2px solid #28483f}
+#board span:nth-child(n+5):nth-child(-n+8){border-bottom:2px solid #28483f}
+.line{background:#d6f5e4}
+.ink{color:var(--green)}
+.target{background:#0b684e;color:white}
+#prompt{min-height:2.7em;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance}
+#keys{display:flex;gap:10px}
+#keys button{color:white;background:var(--pine);font:bold 21px Figtree,sans-serif;padding:0;cursor:pointer;flex:1;min-height:46px;border:0;border-radius:10px;box-shadow:0 3px 0 #001613}
+#keys button:active{transform:translateY(2px);box-shadow:none}

@@ -7,21 +7,92 @@
   <meta name="description" content="Learn Sudoku with guided puzzles for iPhone and iPad. Try a four-by-four puzzle right here.">
   <link rel="canonical" href="https://tokusudoku.com/">
   <link rel="icon" href="/assets/toku.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/assets/fonts/BricolageGrotesque-Display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/motion-effects.css">
+  <link rel="stylesheet" href="/lesson.css">
+  <link rel="stylesheet" href="/toku.css">
   <script defer src="/lesson.js"></script>
+  <script type="module">
+    import { initMotionEffects } from '/motion-controller.js';
+    initMotionEffects({
+      heroPresets: {
+        mode1: {deg: 12, telemetry: '02 / 03 · Hidden single'},
+        mode2: {deg: 72, telemetry: '04 / 06 · Locked pairs'},
+        mode3: {deg: 142, telemetry: '06 / 16 · Naked Pairs Studio'},
+        mode4: {deg: 232, telemetry: '09 × 09 · Blue Pen'},
+        mode5: {deg: 322, telemetry: '02 AM · Night Sanctuary'},
+      },
+      scrambleCharset: '123456789ABCDEFGHJKLMNPQRSTUVWXYZ',
+      rulerRange: { min: 1, span: 1023, format: (v) => 'LEVEL ' + String(v).padStart(4, '0') },
+      beamStatusFormatter: p => p < 36 ? 'Night Sanctuary' : p > 68 ? 'Botanical Paper' : 'Drag to compare',
+    });
+  </script>
 </head>
 <body>
-  <header><a class="brand" href="/"><img src="/assets/toku.png" width="46" height="46" alt="">Toku Sudoku</a><nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav></header>
-  <main>
-    <section class="intro">
-      <div class="copy">
-        <p class="label"><span class="dot"></span>Coming to iPhone &amp; iPad</p>
-        <h1>Find the next<br>number.<br><em>See why.</em></h1>
-        <p>Start small with a 4×4 grid. Follow the clues until a classic 9×9 puzzle feels like familiar territory.</p>
-        <a class="cta" href="#lesson">Try a mini puzzle <span aria-hidden="true">↘</span></a>
+  <a class="skip-link" href="#lesson">Skip to the puzzle</a>
+  <header class="kino-nav">
+    <a class="kino-brand" href="#start"><img src="/assets/toku.png" width="38" height="38" alt=""><span>Toku Sudoku</span></a>
+    <nav class="kino-nav-links" aria-label="Primary">
+      <a href="#section-trio">Lessons</a><a href="#section-compare">Day &amp; night</a><a href="#section-twin">Studio</a><a href="/support/">Support</a>
+    </nav>
+    <a class="kino-nav-cta" href="#lesson">Play a mini puzzle <span aria-hidden="true">↘</span></a>
+  </header>
+  <main id="main-content" class="stack-deck">
+    <section id="start" class="stack-slide hero-pinned" data-stack-slide="0" data-hero-pinned aria-labelledby="hero-h1">
+      <div class="hero-studio-bg" aria-hidden="true"></div>
+      <div class="hero-center-stage stack-inner" data-stack-inner>
+        <div class="hero-top-copy">
+          <div class="eyebrow"><i></i> Coming to iPhone &amp; iPad</div>
+          <h1 id="hero-h1" class="hero-h1">Sudoku that shows you <em>why.</em></h1>
+          <p class="hero-sub">Learn one move at a time, from your first 4×4 to a classic 9×9.</p>
+          <div class="hero-cta-cluster">
+            <div class="hero-mode-strip" role="group" aria-label="Switch preview mode">
+              <button type="button" class="mode-chip is-active" data-preset-btn="mode1">Coach</button>
+              <button type="button" class="mode-chip" data-preset-btn="mode2">Lessons</button>
+              <button type="button" class="mode-chip" data-preset-btn="mode3">Path</button>
+              <button type="button" class="mode-chip" data-preset-btn="mode4">Blue Pen</button>
+              <button type="button" class="mode-chip" data-preset-btn="mode5">Night</button>
+            </div>
+          </div>
+        </div>
+        <div class="preview-reading"><i data-tele-needle></i><span data-hero-telemetry aria-live="polite">02 / 03 · Hidden single</span></div>
+        <div class="hero-trio-stage" data-tilt-stage>
+          <div class="iphone-pro is-wing is-wing-left" data-hero-wing-left aria-hidden="true">
+            <div class="iphone-pro-screen">
+              <img src="/assets/screens/iphone_03_adventure_atlas.webp" alt="" width="760" height="1652">
+            </div>
+          </div>
+          <div class="iphone-pro is-main" data-hero-device>
+            <span class="hw-btn hw-btn-action" aria-hidden="true"></span>
+            <span class="hw-btn hw-btn-vol1" aria-hidden="true"></span>
+            <span class="hw-btn hw-btn-vol2" aria-hidden="true"></span>
+            <span class="hw-btn hw-btn-power" aria-hidden="true"></span>
+            <div class="iphone-pro-screen">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <img class="hero-screen-img is-active" data-ls-photo="mode1" src="/assets/screens/iphone_01_coach_beams.webp" alt="Coach" fetchpriority="high" width="780" height="1691">
+              <img class="hero-screen-img" data-ls-photo="mode2" src="/assets/screens/iphone_02_motion_academy.webp" alt="Lessons" loading="lazy" decoding="async" width="780" height="1691">
+              <img class="hero-screen-img" data-ls-photo="mode3" src="/assets/screens/iphone_03_adventure_atlas.webp" alt="Path" loading="lazy" decoding="async" width="780" height="1691">
+              <img class="hero-screen-img" data-ls-photo="mode4" src="/assets/screens/iphone_05_blue_pen_snyder.webp" alt="Blue Pen" loading="lazy" decoding="async" width="780" height="1691">
+              <img class="hero-screen-img" data-ls-photo="mode5" src="/assets/screens/iphone_04_night_dim.webp" alt="Night" loading="lazy" decoding="async" width="780" height="1691">
+              <div class="pt-flash" data-pt-flash aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="iphone-pro is-wing is-wing-right" data-hero-wing-right aria-hidden="true">
+            <div class="iphone-pro-screen">
+              <img src="/assets/screens/iphone_05_blue_pen_snyder.webp" alt="" width="760" height="1652">
+            </div>
+          </div>
+        </div>
       </div>
-      <section id="lesson" aria-label="Interactive mini Sudoku" tabindex="-1">
-        <div class="paper">
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="lesson" class="stack-slide kino-section" data-stack-slide="1" aria-labelledby="mini-title" tabindex="-1">
+      <div class="wrap stack-inner mini-layout" data-stack-inner>
+        <div class="s-reveal">
+          <div class="eyebrow">01 / Mini Sudoku</div>
+          <h2 class="display-h2" id="mini-title">Five moves.<br><em>One little grid.</em></h2>
+          <p class="body-muted">Every row, column and 2×2 box needs the numbers 1 to 4 exactly once. Start with the green line.</p>
+        </div><div class="paper">
           <div class="topline"><span>Mini Sudoku</span><span id="progress"></span></div>
           <div id="board" aria-label="Four by four Sudoku grid"></div>
           <p id="prompt" role="status">Use each number from 1 to 4 once per row, column and box.</p>
@@ -29,17 +100,306 @@
           <noscript>Enable JavaScript to play this puzzle.</noscript>
           <span class="seal" aria-hidden="true">解</span>
         </div>
-      </section>
-    </section>
-    <section class="learn">
-      <h2>Inside the notebook</h2>
-      <div class="columns">
-        <article><span>01</span><h3>Watch a move</h3><p>Six animated lessons show how rows, columns and boxes fit together.</p></article>
-        <article><span>02</span><h3>Follow a clue</h3><p>Choose how much help you want, from a small nudge to a step-by-step explanation.</p></article>
-        <article><span>03</span><h3>Go at your pace</h3><p>Work through 1,024 levels, try the daily puzzle or take a classic grid offline.</p></article>
       </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
     </section>
+    <section id="section-compare" class="stack-slide kino-section" data-stack-slide="2" aria-labelledby="h2-compare">
+      <div class="wrap stack-inner" data-stack-inner>
+        <div class="instant-head">
+          <h2 id="h2-compare" class="display-h2 is-center">
+            <span class="word-reveal" data-word>From</span>
+            <span class="word-reveal" data-word>morning</span>
+            <span class="word-reveal" data-word>paper</span><br>
+            <span class="word-reveal" data-word>to</span>
+            <span class="word-reveal is-accent" data-word>midnight</span>
+            <span class="word-reveal is-accent" data-word>ink.</span>
+            <span class="stamp" aria-hidden="true">解</span>
+          </h2>
+          <p class="body-muted instant-copy s-reveal">
+            Slide across the same puzzle to see how the grid changes after dark.
+          </p>
+        </div>
+        <div class="film-slide-outer s-reveal">
+          <div class="film-edge-code is-top" aria-hidden="true">
+            <span>BOTANICAL PAPER</span><span>EVENING ZEN</span><span>NIGHT SANCTUARY</span>
+          </div>
+          <div class="sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="slide-frame" data-slide-frame>
+            <div class="slide-photo-clip">
+              <div class="slide-layer slide-stamped">
+                <img class="slide-img" src="/assets/screens/ipad_04_night_dim.webp" alt="Dim board" loading="lazy" decoding="async" width="1240" height="1654">
+              </div>
+              <div class="slide-layer slide-raw">
+                <img class="slide-img" src="/assets/screens/ipad_04_day_paper.webp" alt="Light board" loading="lazy" decoding="async" width="1240" height="1654">
+              </div>
+            </div>
+            <div class="diagonal-beam" aria-hidden="true"></div>
+            <div class="beam-grip" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 5L2 10L7 15"/><path d="M13 5L18 10L13 15"/>
+              </svg>
+            </div>
+            <input class="slide-range" type="range" min="12" max="88" value="48" data-slide-range aria-label="Drag diagonal light beam to compare before and after">
+          </div>
+          <div class="sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="film-edge-code is-bot" aria-hidden="true">
+            <span>9 × 9</span><span>05 : 18</span><span>SAME PUZZLE</span>
+          </div>
+        </div>
+        <div class="slide-caption-row">
+          <span>Daylight / Dim</span>
+          <span data-slide-status>Drag to compare</span>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="section-showcase" class="stack-slide canisters-section" data-stack-slide="3" aria-labelledby="h2-showcase">
+      <div class="stack-inner" data-stack-inner>
+        <div class="wrap">
+          <h2 id="h2-showcase" class="display-h2 is-center s-reveal">Thirteen ways to find a clue.</h2>
+        </div>
+        <div class="canisters-stage" data-canisters-stage><div class="row-pan"><div class="canister-row" data-row="top"><button type="button" class="cartridge shade-0 is-selected" data-cart-info="Last Digit — Fill the only missing digit in a row, column or box.">
+      <span class="cart-top"><span>№ 01</span><span>Row</span></span>
+      <span class="cart-title">Last Digit</span>
+      <span class="cart-foot"><span>One gap</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-1" data-cart-info="Box Single — Count the digits in a box with a single gap. The missing digit goes there.">
+      <span class="cart-top"><span>№ 02</span><span>Box</span></span>
+      <span class="cart-title">Box Single</span>
+      <span class="cart-foot"><span>One gap</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-2" data-cart-info="Cross-Hatch — Trace the same digit along rows and columns to narrow its place in a box.">
+      <span class="cart-top"><span>№ 03</span><span>Grid</span></span>
+      <span class="cart-title">Cross-Hatch</span>
+      <span class="cart-foot"><span>One digit</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-3" data-cart-info="Hidden Single — Look for the only square where a particular digit fits.">
+      <span class="cart-top"><span>№ 04</span><span>Box</span></span>
+      <span class="cart-title">Hidden Single</span>
+      <span class="cart-foot"><span>One home</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-4" data-cart-info="Naked Single — Check the row, column and box. Only one candidate survives.">
+      <span class="cart-top"><span>№ 05</span><span>Cell</span></span>
+      <span class="cart-title">Naked Single</span>
+      <span class="cart-foot"><span>One option</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-0" data-cart-info="Pointing Pair — If a box needs a digit in one row, erase that candidate elsewhere in the row.">
+      <span class="cart-top"><span>№ 06</span><span>Box</span></span>
+      <span class="cart-title">Pointing Pair</span>
+      <span class="cart-foot"><span>One line</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-1" data-cart-info="Box-Line Reduction — If every place for a digit in a row sits in one box, clear it from the rest of that box.">
+      <span class="cart-top"><span>№ 07</span><span>Line</span></span>
+      <span class="cart-title">Box-Line Reduction</span>
+      <span class="cart-foot"><span>One box</span><span>↗</span></span>
+    </button></div></div><div class="row-pan"><div class="canister-row" data-row="bottom"><button type="button" class="cartridge shade-2" data-cart-info="Naked Pair — Two squares with the same two choices reserve both digits.">
+      <span class="cart-top"><span>№ 08</span><span>Unit</span></span>
+      <span class="cart-title">Naked Pair</span>
+      <span class="cart-foot"><span>Two cells</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-3" data-cart-info="Hidden Pair — If two digits share just two possible homes, clear other notes from those cells.">
+      <span class="cart-top"><span>№ 09</span><span>Unit</span></span>
+      <span class="cart-title">Hidden Pair</span>
+      <span class="cart-foot"><span>Two digits</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-4" data-cart-info="Naked Triple — Three squares that use just three candidates reserve those digits.">
+      <span class="cart-top"><span>№ 10</span><span>Unit</span></span>
+      <span class="cart-title">Naked Triple</span>
+      <span class="cart-foot"><span>Three cells</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-0" data-cart-info="X-Wing — Match a digit’s two possible columns across two rows to rule it out elsewhere in those columns.">
+      <span class="cart-top"><span>№ 11</span><span>Grid</span></span>
+      <span class="cart-title">X-Wing</span>
+      <span class="cart-foot"><span>Two lines</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-1" data-cart-info="Skyscraper — Find two parallel pairs with one aligned end. Eliminate the digit from cells that see both other ends.">
+      <span class="cart-top"><span>№ 12</span><span>Grid</span></span>
+      <span class="cart-title">Skyscraper</span>
+      <span class="cart-foot"><span>Offset ends</span><span>↗</span></span>
+    </button>
+<button type="button" class="cartridge shade-2" data-cart-info="Y-Wing — Look for two wings that force the same digit whichever way the pivot goes.">
+      <span class="cart-top"><span>№ 13</span><span>Grid</span></span>
+      <span class="cart-title">Y-Wing</span>
+      <span class="cart-foot"><span>Pivot</span><span>↗</span></span>
+    </button></div></div></div>
+        <div class="cartridge-inspector" data-cart-inspector>
+          <div class="ci-cell">
+            <span class="ci-k">SELECTED</span>
+            <strong class="ci-v" data-ci-name>Last Digit</strong>
+          </div>
+          <div class="ci-cell">
+            <span class="ci-k">LOOK FOR</span>
+            <span class="ci-v mono" data-ci-fields>Row · One gap</span>
+          </div>
+          <div class="ci-cell">
+            <span class="ci-k">HOW TO USE IT</span>
+            <span class="ci-v" data-ci-use>Fill the only missing digit in a row, column or box.</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="section-trio" class="stack-slide kino-section" data-stack-slide="4" aria-labelledby="h2-trio">
+      <div class="wrap stack-inner" data-stack-inner>
+        <h2 id="h2-trio" class="display-h2 s-reveal">From 4×4 to 9×9.</h2>
+        <div class="pro-hardware-stage" data-fan-stage>
+          <figure class="hw-col" data-fan-left>
+            <div class="hw-phone hw-feather"><img src="/assets/screens/iphone_02_motion_academy.webp" alt="Animated Academy lesson" loading="lazy" decoding="async" width="780" height="1691"></div>
+            <figcaption class="hw-caption"><span>01</span> See a lesson</figcaption>
+          </figure>
+          <figure class="hw-col is-center">
+            <div class="hw-phone hw-feather"><img src="/assets/screens/iphone_03_adventure_atlas.webp" alt="Adventure path" loading="lazy" decoding="async" width="780" height="1691"></div>
+            <figcaption class="hw-caption"><span>02</span> Follow the path</figcaption>
+          </figure>
+          <figure class="hw-col" data-fan-right>
+            <div class="hw-phone hw-feather"><img src="/assets/screens/iphone_05_blue_pen_snyder.webp" alt="Blue Pen trial moves" loading="lazy" decoding="async" width="780" height="1691"></div>
+            <figcaption class="hw-caption"><span>03</span> Test a hunch</figcaption>
+          </figure>
+        </div>
+        <div class="swipe-hint-mobile">← Swipe screens →</div>
+        <div class="compass-tape-wrap" data-compass-stage aria-hidden="true">
+          <div class="compass-lubber"><span data-compass-lubber>LEVEL 0001</span><i></i></div>
+          <div class="compass-tape-track" data-compass-track><span>64</span><b></b><b></b><b></b>
+<span>128</span><b></b><b></b><b></b>
+<span>192</span><b></b><b></b><b></b>
+<span>256</span><b></b><b></b><b></b>
+<span>320</span><b></b><b></b><b></b>
+<span>384</span><b></b><b></b><b></b>
+<span>448</span><b></b><b></b><b></b>
+<span>512</span><b></b><b></b><b></b>
+<span>576</span><b></b><b></b><b></b>
+<span>640</span><b></b><b></b><b></b>
+<span>704</span><b></b><b></b><b></b>
+<span>768</span><b></b><b></b><b></b>
+<span>832</span><b></b><b></b><b></b>
+<span>896</span><b></b><b></b><b></b>
+<span>960</span><b></b><b></b><b></b>
+<span>1024</span><b></b><b></b><b></b></div>
+        </div>
+        <div class="asym-editorial s-reveal">
+          <p class="lead-white">Six animated lessons. Sixteen notebooks. One square at a time.</p>
+          <div class="asym-right">
+            <p class="body-muted">Follow a move in slow motion. See which cells a number can reach and why the others are ruled out.</p>
+            <p class="body-muted">Try a possibility in Blue Pen. Keep the chain if it works, or erase the experiment in one tap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="section-twin" class="stack-slide kino-section" data-stack-slide="5" aria-labelledby="h2-twin">
+      <div class="wrap stack-inner" data-stack-inner>
+        <div class="twin-phones" data-twin-wrap>
+          <div class="hw-phone hw-feather twin-left" data-twin-left>
+            <img src="/assets/screens/iphone_06_studio_skins.webp" alt="Studio paper themes" loading="lazy" decoding="async" width="780" height="1691">
+          </div>
+          <div class="hw-phone hw-feather twin-right" data-twin-right>
+            <img src="/assets/screens/frameless_07_cover.webp" alt="Notebook cover editor" loading="lazy" decoding="async" width="780" height="1152">
+          </div>
+        </div>
+        <div class="centered-statement s-reveal">
+          <h2 id="h2-twin" class="lead-white" style="font-size: clamp(1.38rem, 2.3vw, 2rem);">
+            Make the notebook yours.
+          </h2>
+          <p class="body-muted">Pick a paper theme, decorate your cover and choose a companion for the next puzzle.</p>
+          <div class="exif-tag-ribbon">
+            <span>8 themes</span><span>16 covers</span><span>58 stickers</span><span>8 companions</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="section-split" class="stack-slide kino-section split-motion-section" data-stack-slide="6" aria-labelledby="h2-split">
+      <div class="wrap stack-inner" data-stack-inner>
+        <div class="split-motion-grid">
+          <div class="s-reveal">
+            <h2 id="h2-split" class="display-h2">
+              A receipt for<br>
+              <span class="accent-success">today’s solve.</span>
+            </h2>
+            <div class="signed-spec-line">DAILY PUZZLE · 9 × 9</div>
+            <div class="split-features">
+              <div><h3>Keep the pattern</h3><p>The colored squares show how the puzzle unfolded. The answers stay off the receipt.</p></div>
+              <div><h3>Pass it along</h3><p>Send the six-character code to a friend and see who can beat your time.</p></div>
+            </div>
+          </div>
+          <div class="slide-in-stage" data-slide-in>
+            <div class="proof-sheet-artifact">
+              <img src="/assets/screens/breakout_08_daily_receipt.webp" alt="Daily receipt with a color map of the solve" loading="lazy" decoding="async" width="780" height="1127">
+            </div>
+            <button type="button" class="sha-pill-float" data-resign-btn aria-label="Replay the challenge code reveal">
+              <strong>✓ SOLVED</strong>
+              <span data-sha-hash>TOKU-7K4M9P</span>
+              <svg class="live-sig-svg" viewBox="0 0 110 30" aria-hidden="true">
+                <path class="live-sig-path" data-live-sig d="M4 24 C12 6, 18 4, 22 22 C26 12, 34 8, 40 20 C48 16, 56 17, 64 19 C72 20, 78 6, 84 21 C90 12, 98 15, 106 18" />
+              </svg>
+            </button>
+            <div class="museum-frame-artifact" data-museum-drift>
+              <img src="/assets/screens/frameless_07_stickers.webp" alt="Stickers from the notebook" loading="lazy" decoding="async" width="780" height="446">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <section id="quiet" class="stack-slide kino-section" data-stack-slide="7" aria-labelledby="quiet-title">
+      <div class="wrap stack-inner" data-stack-inner>
+        <div class="privacy-monolith s-reveal">
+          <div class="safety-diamond-wrap"><svg width="144" height="144" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="14" y="14" width="92" height="92" rx="18"/><path d="M45 14V106M75 14V106M14 45H106M14 75H106" opacity=".45"/>
+            <rect x="45" y="45" width="30" height="30" rx="6" fill="currentColor"/><path d="M51 60L58 67L70 53" stroke="#062b27" stroke-width="4" stroke-linecap="round"/>
+          </svg></div>
+          <h2 class="display-h2" id="quiet-title">A quiet place<br>to think.</h2>
+          <p class="body-muted">Play a classic grid offline. Turn on Cozy Focus to keep your milestones private and leave the rankings behind.</p>
+          <div class="privacy-proof-specs">
+            <div><span>PLAY</span><strong>Offline puzzles</strong></div>
+            <div><span>FOCUS</span><strong>Private milestones</strong></div>
+            <div><span>CREATE</span><strong>On-device cutouts</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack-veil" data-stack-veil aria-hidden="true"></div>
+    </section>
+    <div class="stack-slide stack-finale" data-stack-slide="8">
+      <section id="section-download" class="unbox-section" aria-labelledby="h2-download">
+        <div class="wrap">
+          <div class="unbox-inner s-reveal">
+            <h2 id="h2-download" class="display-h2 is-center">Your next square awaits.</h2>
+            <p class="unbox-sub">Toku Sudoku is coming to iPhone and iPad.</p>
+            <div class="micro-spec">PLAY A 4 × 4 PREVIEW HERE</div>
+            <div class="unbox-object-stage" data-unbox-tilt>
+              <div class="unbox-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <img class="unbox-camera-img" data-unbox-img src="/assets/toku.png" alt="Toku Sudoku icon" width="164" height="164" loading="lazy">
+            </div>
+            <a class="yellow-cta-pill" href="#lesson"><span>Play a mini puzzle</span></a>
+            <div class="unbox-secondary-row">
+              <button type="button" class="ghost-link-btn" data-copy-email="support@tokusudoku.com">Copy support@tokusudoku.com</button>
+              <a class="ghost-link-btn" href="/support/">Support →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="kino-footer">
+        <div class="wrap">
+          <div class="footer-bottom" style="border-top: 0; padding-top: 0;">
+            <span>© 2026 BitForge Pte. Ltd.</span>
+            <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#start">Back to top ↑</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </main>
-  <footer><span>Toku Sudoku</span><nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+  <aside class="lens-dial-hud" data-progress-hud aria-label="Chapter navigation">
+    <div class="lens-dial-window"><div class="lens-dial-track" data-ticker-track>
+      <a class="lens-seg" href="#start" data-ticker-target="#start"><span class="lens-label">Toku Sudoku</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#lesson" data-ticker-target="#lesson"><span class="lens-label">Mini puzzle</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#section-compare" data-ticker-target="#section-compare"><span class="lens-label">Day &amp; night</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#section-showcase" data-ticker-target="#section-showcase"><span class="lens-label">Techniques</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#section-trio" data-ticker-target="#section-trio"><span class="lens-label">Lessons</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#section-twin" data-ticker-target="#section-twin"><span class="lens-label">Studio</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#section-split" data-ticker-target="#section-split"><span class="lens-label">Daily receipt</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg" href="#quiet" data-ticker-target="#quiet"><span class="lens-label">Cozy Focus</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="lens-seg is-last" href="#section-download" data-ticker-target="#section-download"><span class="lens-label">Preview</span><span class="lens-ticks" aria-hidden="true"><i class="is-maj"></i></span></a>
+    </div></div>
+  </aside>
 </body>
 </html>
